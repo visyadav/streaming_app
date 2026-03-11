@@ -1,0 +1,126 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch Together</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Watch Together</h1>
+        <p>No password login. Private rooms, multi-user watch, and rich group chat.</p>
+      </header>
+
+      <section class="card" id="profileCard">
+        <h2>Your Device Profile</h2>
+        <div class="row">
+          <label for="displayName">Display name</label>
+          <input id="displayName" maxlength="30" placeholder="Enter your name" />
+          <button id="saveProfileBtn">Save</button>
+        </div>
+        <div id="meInfo" class="muted"></div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Add Friends</h2>
+          <button id="createInviteBtn">Create Friend Invite</button>
+          <p class="muted">Share this one-time code with your friend:</p>
+          <div id="inviteCode" class="code"></div>
+
+          <div class="row mt">
+            <input id="acceptInviteInput" placeholder="Paste friend invite code" />
+            <button id="acceptInviteBtn">Add Friend</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Friends</h2>
+          <ul id="friendsList" class="list"></ul>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Watch Room</h2>
+
+        <div class="row">
+          <select id="friendSelect"></select>
+          <button id="startRoomBtn">Start New Room</button>
+        </div>
+
+        <div class="row mt">
+          <button id="createRoomInviteBtn" disabled>Create Extra Room Invite</button>
+          <div id="roomInviteCode" class="code"></div>
+        </div>
+
+        <p class="muted mt">Join room with invite code:</p>
+        <div class="row">
+          <input id="joinRoomCodeInput" placeholder="R-XXXXXXXXXX" />
+          <button id="joinRoomBtn">Join Room</button>
+          <button id="leaveRoomBtn" class="secondary" disabled>Leave Room</button>
+        </div>
+
+        <div id="roomInfo" class="muted mt"></div>
+
+        <div class="row mt">
+          <button id="shareScreenBtn" disabled>Share Screen (Host)</button>
+          <button id="stopShareBtn" disabled>Stop Sharing</button>
+        </div>
+
+        <div class="grid mt room-grid">
+          <article class="sub-card">
+            <h3>Participants</h3>
+            <ul id="participantsList" class="list compact"></ul>
+
+            <h3 class="mt">Blocked Users</h3>
+            <ul id="blockedUsersList" class="list compact"></ul>
+          </article>
+
+          <article class="sub-card chat-panel">
+            <div class="chat-head">
+              <h3>Group Chat</h3>
+              <div class="emoji-bar" id="emojiBar">
+                <button type="button" class="emoji-btn" data-emoji="😀">😀</button>
+                <button type="button" class="emoji-btn" data-emoji="😂">😂</button>
+                <button type="button" class="emoji-btn" data-emoji="😍">😍</button>
+                <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+                <button type="button" class="emoji-btn" data-emoji="🎬">🎬</button>
+                <button type="button" class="emoji-btn" data-emoji="🍿">🍿</button>
+              </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages"></div>
+
+            <div class="chat-compose mt">
+              <input id="chatInput" placeholder="Type a message or paste image/GIF URL" maxlength="500" />
+              <input id="chatFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden />
+              <button id="chatAttachBtn" class="secondary">Image/GIF</button>
+              <button id="sendChatBtn">Send</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="video-grid mt">
+          <div>
+            <h3>Your Stream</h3>
+            <video id="localVideo" autoplay muted playsinline></video>
+          </div>
+          <div>
+            <h3>Remote Streams</h3>
+            <div id="remoteVideos" class="remote-videos"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Live Events</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

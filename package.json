@@ -1,0 +1,30 @@
+﻿{
+  "name": "streaming-app",
+  "version": "1.0.0",
+  "description": "No-login watch-party app with secure friend invites and WebRTC screen sharing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "webrtc",
+    "watch-party",
+    "socket-io",
+    "screen-share"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.1",
+    "uuid": "^11.0.3"
+  }
+}
+
